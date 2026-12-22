@@ -288,7 +288,9 @@
       t.y = t.weg * Math.max(0, Math.min(1, (oben - innerHeight * .55) / (innerHeight * .4)));
       t.el.style.transform = `translateY(${t.y}px)`;
       // Kurz vor dem oberen Rand (unter der Navigation) ausblenden
-      t.el.style.opacity = Math.max(0, Math.min(1, (oben + t.y - 50) / 80));
+      const filter = t.el.closest('.filter'); // Filter-Buttons blenden frueher aus
+      const rand = filter ? document.querySelector('.nav').offsetHeight : 50;
+      t.el.style.opacity = Math.max(0, Math.min(1, (oben + t.y - rand) / (filter ? 120 : 80)));
     }
   }
   addEventListener('scroll', schwung, { passive:true });
