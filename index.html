@@ -50,6 +50,15 @@
     clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px)); }
   figcaption { border-top:2px solid #9c7a62; text-transform:uppercase; letter-spacing:1px; }
   footer { text-transform:uppercase; }
+
+  /* Zoom */
+  figure img { cursor:zoom-in; }
+  .zoom { position:fixed; inset:0; z-index:10; cursor:zoom-out; }
+  .zoom .dunkel { position:absolute; inset:0; background:rgba(5,5,6,.9); }
+  .zoom .rahmen { position:absolute; transform-origin:top left; }
+  .zoom img { width:100%; height:100%; object-fit:contain; -webkit-user-drag:none; -webkit-touch-callout:none; }
+  .zoom .rahmen::after { content:"© zylais"; position:absolute; top:45%; left:50%; transform:translate(-50%,-50%) rotate(-30deg);
+    font-size:3rem; font-weight:bold; color:rgba(255,255,255,.3); white-space:nowrap; pointer-events:none; }
   @media print { body { display:none; } }
 </style>
 <script>
@@ -61,6 +70,46 @@
   // Rechtsklick und Ziehen von Bildern sperren (nur eine Huerde, kein echter Schutz)
   document.addEventListener('contextmenu', e => e.preventDefault());
   document.addEventListener('dragstart', e => e.preventDefault());
+
+  // Linksklick: Bild doppelt so gross, erneuter Klick oder Esc: zurueck
+  document.addEventListener('click', e => {
+    const klein = e.target.closest('figure img');
+    if (!klein || document.querySelector('.zoom')) return;
+
+    const start = klein.getBoundingClientRect();
+    const b = Math.min(start.width * 2, innerWidth * .95, innerHeight * .92 * .8);
+    const h = b * 1.25;
+    const links = (innerWidth - b) / 2, oben = (innerHeight - h) / 2;
+
+    const zoom = document.createElement('div');
+    zoom.className = 'zoom';
+    zoom.innerHTML = '<div class="dunkel"></div><div class="rahmen"><img alt=""></div>';
+    const dunkel = zoom.firstChild, rahmen = zoom.lastChild;
+    rahmen.firstChild.src = klein.src;
+    rahmen.firstChild.alt = klein.alt;
+    Object.assign(rahmen.style, { left: links + 'px', top: oben + 'px', width: b + 'px', height: h + 'px' });
+    document.body.appendChild(zoom);
+
+    const von = r => `translate(${r.left - links}px, ${r.top - oben}px) scale(${r.width / b})`;
+    const zeit = { duration: 300, easing: 'ease', fill: 'both' };
+    rahmen.animate([{ transform: von(start) }, { transform: 'none' }], zeit);
+    dunkel.animate([{ opacity: 0 }, { opacity: 1 }], zeit);
+
+    let schliesst = false;
+    function zu() {
+      if (schliesst) return;
+      schliesst = true;
+      removeEventListener('keydown', taste);
+      removeEventListener('resize', zu);
+      dunkel.animate([{ opacity: 1 }, { opacity: 0 }], zeit);
+      rahmen.animate([{ transform: 'none' }, { transform: von(klein.getBoundingClientRect()) }], zeit)
+        .onfinish = () => zoom.remove();
+    }
+    const taste = t => { if (t.key === 'Escape') zu(); };
+    zoom.addEventListener('click', zu);
+    addEventListener('keydown', taste);
+    addEventListener('resize', zu);
+  });
 </script>
 </head>
 <body>
