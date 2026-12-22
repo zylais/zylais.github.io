@@ -26,6 +26,11 @@
   figcaption { padding:6px 10px; font-size:.8rem; }
   footer { margin:32px 0 16px; font-size:.75rem; color:#bbaaa5; }
   @media (max-width:600px) { .galerie { grid-template-columns:repeat(2,1fr); } header { flex-wrap:wrap; } }
+  figure { position:relative; user-select:none; -webkit-user-select:none; }
+  figure img { -webkit-user-drag:none; -webkit-touch-callout:none; }
+  figure::after { content:"© zylais"; position:absolute; top:45%; left:50%; transform:translate(-50%,-50%) rotate(-30deg);
+    font-size:1.8rem; font-weight:bold; color:rgba(255,255,255,.35); white-space:nowrap; pointer-events:none; }
+  @media print { body { display:none; } }
 </style>
 <script>
   // Versucht .jpg, wenn es keine .png gibt, sonst wird das Feld ausgeblendet
@@ -33,6 +38,9 @@
     if (img.src.endsWith('.png')) img.src = img.src.slice(0, -4) + '.jpg';
     else img.parentElement.hidden = true;
   }
+  // Rechtsklick und Ziehen von Bildern sperren (nur eine Huerde, kein echter Schutz)
+  document.addEventListener('contextmenu', e => e.preventDefault());
+  document.addEventListener('dragstart', e => e.preventDefault());
 </script>
 </head>
 <body>
