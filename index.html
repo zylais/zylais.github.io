@@ -60,6 +60,11 @@
   .zoom .rahmen::after { content:"© zylais"; position:absolute; top:45%; left:50%; transform:translate(-50%,-50%) rotate(-30deg);
     font-size:3rem; font-weight:bold; color:rgba(255,255,255,.3); white-space:nowrap; pointer-events:none; }
   @media (max-width:600px) { header { min-height:0; padding-top:30vw; background:url("banner.png") top/100% auto no-repeat, #b9ab9b; } }
+  /* Hintergrundbild hinter allem */
+  body::before { content:""; position:fixed; inset:0; z-index:-1;
+    background:linear-gradient(rgba(8,9,11,.55),rgba(8,9,11,.55)), url("background.png") center/cover, url("background.jpg") center/cover, #08090b; }
+  body { background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.018) 3px 4px); }
+  main { background:linear-gradient(rgba(18,17,20,.88),rgba(27,16,12,.88)); }
   @media print { body { display:none; } }
 </style>
 <script>
