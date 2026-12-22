@@ -22,7 +22,7 @@
   figure { margin:0; background:#3a1a1a; border:1px solid #6a342c; border-radius:8px; overflow:hidden; }
   figure img { width:100%; height:auto; aspect-ratio:4/5; object-fit:contain; display:block; }
   figure.gross { grid-column:1/-1; }
-  figure.gross img { max-width:480px; margin:auto; }
+  figure.gross img { width:480px; max-width:100%; aspect-ratio:480/660; margin:auto; }
   figcaption { padding:6px 10px; font-size:.8rem; }
   footer { margin:32px 0 16px; font-size:.75rem; color:#bbaaa5; }
   @media (max-width:600px) { .galerie { grid-template-columns:repeat(2,1fr); } header { flex-wrap:wrap; } }
@@ -61,47 +61,78 @@
     background:linear-gradient(rgba(8,9,11,.55),rgba(8,9,11,.55)), url("background.png") center/cover, url("background.jpg") center/cover, #08090b; }
   body { background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.018) 3px 4px); }
   main { background:linear-gradient(rgba(18,17,20,.88),rgba(27,16,12,.88)); }
-  /* Kleine Ansicht 264 x 330 px, ausser beim ersten Bild */
+  /* Kleine Ansicht 264 x 330 px, erstes Bild 480 x 660 px */
   .galerie { grid-template-columns:repeat(auto-fit,266px); justify-content:center; }
   figure:not(.gross) img { width:264px; max-width:100%; }
   @media (max-width:600px) { .galerie { grid-template-columns:minmax(0,266px); } }
+  /* Call to action */
+  .cta { grid-column:1/-1; position:relative; overflow:hidden; margin:14px 0; padding:36px 28px; border:1px solid #9c7a62; border-left-width:8px;
+    background:repeating-radial-gradient(circle at 100% 50%,transparent 0 44px,rgba(0,0,0,.22) 44px 45px),
+      radial-gradient(circle at 100% 50%,#e0c7b0 0 50px,#b89478 50px 100px,#8a6a55 100px 150px,#5f483b 150px 200px,#3b2c25 200px 250px,#241a17 250px 300px,#121114 300px);
+    clip-path:polygon(0 0,calc(100% - 24px) 0,100% 24px,100% 100%,24px 100%,0 calc(100% - 24px)); }
+  .cta h3 { margin:0 0 8px; max-width:420px; font-size:1.8rem; line-height:1.2; letter-spacing:3px; text-transform:uppercase; color:#fff; }
+  .cta p { margin:0 0 20px; max-width:380px; font-size:.9rem; }
+  .cta .button { display:inline-block; }
+  @media (max-width:600px) { .cta { padding:24px 18px; background:linear-gradient(135deg,#121114 45%,#5f483b); } .cta h3 { font-size:1.35rem; } }
   @media print { body { display:none; } }
 </style>
 <script>
-  // Versucht .jpg, wenn es keine .png gibt, sonst wird das Feld ausgeblendet
+  // Reihenfolge: Vorschau .png, Vorschau .jpg, Original .png, Original .jpg, sonst ausblenden
   function ersatz(img) {
-    if (img.src.endsWith('.png')) img.src = img.src.slice(0, -4) + '.jpg';
+    const s = img.getAttribute('src');
+    if (s.endsWith('.png')) img.src = s.slice(0, -4) + '.jpg';
+    else if (s.endsWith('pre.jpg')) img.src = s.slice(0, -7) + '.png';
     else img.parentElement.hidden = true;
   }
   // Rechtsklick und Ziehen von Bildern sperren (nur eine Huerde, kein echter Schutz)
   document.addEventListener('contextmenu', e => e.preventDefault());
   document.addEventListener('dragstart', e => e.preventDefault());
 
-  // Linksklick: Bild in voller Groesse, erneuter Klick oder Esc: zurueck
+  // Linksklick: grosses Bild laden und zeigen, erneuter Klick oder Esc: zurueck
   document.addEventListener('click', e => {
     const klein = e.target.closest('figure img');
     if (!klein || document.querySelector('.zoom')) return;
 
-    const start = klein.getBoundingClientRect();
-    const b = Math.min(innerWidth * .96, innerHeight * .96 * .8);
-    const h = b * 1.25;
-    const links = (innerWidth - b) / 2, oben = (innerHeight - h) / 2;
-
     const zoom = document.createElement('div');
     zoom.className = 'zoom';
     zoom.innerHTML = '<div class="dunkel"></div><div class="rahmen"><img alt=""></div>';
-    const dunkel = zoom.firstChild, rahmen = zoom.lastChild;
-    rahmen.firstChild.src = klein.src;
-    rahmen.firstChild.alt = klein.alt;
-    Object.assign(rahmen.style, { left: links + 'px', top: oben + 'px', width: b + 'px', height: h + 'px' });
+    const dunkel = zoom.firstChild, rahmen = zoom.lastChild, bild = rahmen.firstChild;
+    bild.src = klein.src;
+    bild.alt = klein.alt;
     document.body.appendChild(zoom);
+
+    // Rahmen passend zum Seitenverhaeltnis mittig auf den Bildschirm setzen
+    let links, oben, b;
+    function setze(verhaeltnis) {
+      b = Math.min(innerWidth * .96, innerHeight * .96 * verhaeltnis);
+      const h = b / verhaeltnis;
+      links = (innerWidth - b) / 2;
+      oben = (innerHeight - h) / 2;
+      Object.assign(rahmen.style, { left: links + 'px', top: oben + 'px', width: b + 'px', height: h + 'px' });
+    }
+    setze(klein.clientWidth / klein.clientHeight);
 
     const von = r => `translate(${r.left - links}px, ${r.top - oben}px) scale(${r.width / b})`;
     const zeit = { duration: 300, easing: 'ease', fill: 'both' };
-    rahmen.animate([{ transform: von(start) }, { transform: 'none' }], zeit);
+    rahmen.animate([{ transform: von(klein.getBoundingClientRect()) }, { transform: 'none' }], zeit);
     dunkel.animate([{ opacity: 0 }, { opacity: 1 }], zeit);
 
     let schliesst = false;
+
+    // Erst jetzt das Original laden. Bis dahin bleibt die Vorschau sichtbar.
+    const voll = new Image();
+    const pfad = klein.getAttribute('src').replace(/pre(?=\.\w+$)/, '');
+    voll.onload = () => {
+      if (schliesst) return;
+      bild.src = voll.src;
+      setze(voll.naturalWidth / voll.naturalHeight);
+    };
+    voll.onerror = () => {
+      voll.onerror = null;
+      voll.src = pfad.slice(0, -4) + (pfad.endsWith('.png') ? '.jpg' : '.png');
+    };
+    voll.src = pfad;
+
     function zu() {
       if (schliesst) return;
       schliesst = true;
@@ -146,51 +177,56 @@ Building, Terraforming, Map making, Organics / statues, Interiors, Renders / thu
     <h2>Builds</h2>
     <div class="galerie">
       <figure class="gross">
-        <img src="Bild10.png" alt="Build 10" onerror="ersatz(this)">
+        <img src="Bild10pre.png" alt="Build 10" onerror="ersatz(this)">
         <figcaption><strong>dystopian cyberpunk</strong></figcaption>
       </figure>
+      <div class="cta">
+        <h3>Let's get in touch</h3>
+        <p>Got an idea for a build? Tell me about it and we'll figure it out together.</p>
+        <a class="button main" href="https://discord.com/users/373836478276698112" target="_blank" rel="noopener">Message ↗</a>
+      </div>
       <figure>
-        <img src="Bild11.png" alt="Build 11" onerror="ersatz(this)">
+        <img src="Bild11pre.png" alt="Build 11" onerror="ersatz(this)">
         <figcaption><strong>dystopian factory</strong></figcaption>
       </figure>
       <figure>
-        <img src="Bild12.png" alt="Build 12" onerror="ersatz(this)">
+        <img src="Bild12pre.png" alt="Build 12" onerror="ersatz(this)">
         <figcaption><strong>cyberpunk city</strong></figcaption>
       </figure>
       <figure>
-        <img src="Bild6.png" alt="Build 6" onerror="ersatz(this)">
+        <img src="Bild6pre.png" alt="Build 6" onerror="ersatz(this)">
         <figcaption><strong>tree house - collab w blitzbolts</strong></figcaption>
       </figure>
       <figure>
-        <img src="Bild1.png" alt="Build 1" onerror="ersatz(this)">
+        <img src="Bild1pre.png" alt="Build 1" onerror="ersatz(this)">
         <figcaption><strong>nether imp outpost</strong></figcaption>
       </figure>
       <figure>
-        <img src="Bild8.png" alt="Build 8" onerror="ersatz(this)">
+        <img src="Bild8pre.png" alt="Build 8" onerror="ersatz(this)">
         <figcaption><strong>dystopian factory [interiour]</strong></figcaption>
       </figure>
       <figure>
-        <img src="Bild9.png" alt="Build 9" onerror="ersatz(this)">
+        <img src="Bild9pre.png" alt="Build 9" onerror="ersatz(this)">
         <figcaption><strong>greek temple</strong></figcaption>
       </figure>
       <figure>
-        <img src="Bild5.png" alt="Build 5" onerror="ersatz(this)">
+        <img src="Bild5pre.png" alt="Build 5" onerror="ersatz(this)">
         <figcaption><strong>japanese floating temple</strong></figcaption>
       </figure>
       <figure>
-        <img src="Bild3.png" alt="Build 3" onerror="ersatz(this)">
+        <img src="Bild3pre.png" alt="Build 3" onerror="ersatz(this)">
         <figcaption><strong>lotusblossom girl</strong></figcaption>
       </figure>
       <figure>
-        <img src="Bild4.png" alt="Build 4" onerror="ersatz(this)">
+        <img src="Bild4pre.png" alt="Build 4" onerror="ersatz(this)">
         <figcaption><strong>magical frozen tree</strong></figcaption>
       </figure>
       <figure>
-        <img src="Bild2.png" alt="Build 2" onerror="ersatz(this)">
+        <img src="Bild2pre.png" alt="Build 2" onerror="ersatz(this)">
         <figcaption><strong>solarpunk walking house</strong></figcaption>
       </figure>
       <figure>
-        <img src="Bild7.png" alt="Build 7" onerror="ersatz(this)">
+        <img src="Bild7pre.png" alt="Build 7" onerror="ersatz(this)">
         <figcaption><strong>bird cage spawn</strong></figcaption>
       </figure>
     </div>
