@@ -54,7 +54,7 @@
     .cta { padding:28px 20px; }
   }
   html { scroll-behavior:smooth; }
-  section, footer { scroll-margin-top:70px; }
+  section, footer { scroll-margin-top:130px; }
   .intro { overflow:hidden; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:24px; position:relative; }
   .intro::before { content:""; position:absolute; inset:0; background:rgba(8,8,10,.55); }
   .intro > * { position:relative; }
@@ -287,6 +287,8 @@
       const oben = t.el.getBoundingClientRect().top - t.y; // Position ohne Versatz
       t.y = t.weg * Math.max(0, Math.min(1, (oben - innerHeight * .55) / (innerHeight * .4)));
       t.el.style.transform = `translateY(${t.y}px)`;
+      // Kurz vor dem oberen Rand (unter der Navigation) ausblenden
+      t.el.style.opacity = Math.max(0, Math.min(1, (oben + t.y - 50) / 80));
     }
   }
   addEventListener('scroll', schwung, { passive:true });
