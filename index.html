@@ -277,9 +277,8 @@
     document.querySelectorAll(auswahl).forEach((el, i) => teile.push({ el, weg: weg(i), y: 0 }));
   }
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    merke('.filter .button', i => 20 + i * 15);
+    merke('.filter .button', () => 0); // nur faden
     merke('h2', () => 40);
-    merke('.cta h3', () => 30);
     merke('.cta .button', () => 60);
   }
   function schwung() {
