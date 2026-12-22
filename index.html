@@ -74,6 +74,10 @@
   .cta p { margin:0 0 20px; max-width:380px; font-size:.9rem; }
   .cta .button { display:inline-block; }
   @media (max-width:600px) { .cta { padding:24px 18px; background:linear-gradient(135deg,#121114 45%,#5f483b); } .cta h3 { font-size:1.35rem; } }
+  /* Startbildschirm nur mit Banner */
+  .intro { height:100vh; height:100svh; background:linear-gradient(transparent 75%,#08090b), url("banner.png") center/cover, #08090b; }
+  @media (max-width:600px) { .intro { background:url("banner.png") center/100% auto no-repeat, #08090b; } }
+  header { min-height:0; padding:20px 20px 90px; background:none; }
   @media print { body { display:none; } }
 </style>
 <script>
@@ -150,6 +154,7 @@
 </script>
 </head>
 <body>
+<div class="intro" role="img" aria-label="zylais Banner"></div>
 <main>
   <header>
     <img class="avatar" src="avatar.png" alt="" onerror="this.remove()">
@@ -234,5 +239,39 @@ Building, Terraforming, Map making, Organics / statues, Interiors, Renders / thu
 
   <footer>Not an official Minecraft website. Not affiliated with Mojang or Microsoft.</footer>
 </main>
+<script>
+  // Seite beim Scrollen von dunkel nach hell einblenden
+  const seite = document.querySelector('main');
+  function blende() {
+    const p = Math.min(1, scrollY / (innerHeight * .8));
+    seite.style.opacity = p;
+    seite.style.filter = p < 1 ? `brightness(${.15 + .85 * p})` : '';
+  }
+  // Einzelne Elemente starten etwas tiefer und holen beim Scrollen auf
+  const teile = [];
+  function merke(auswahl, weg) {
+    document.querySelectorAll(auswahl).forEach((el, i) => teile.push({ el, weg: weg(i), y: 0 }));
+  }
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    merke('header .button', i => 30 + i * 30);
+    merke('h2', () => 40);
+    merke('.cta h3', () => 30);
+    merke('.cta .button', () => 60);
+  }
+  function schwung() {
+    for (const t of teile) {
+      const oben = t.el.getBoundingClientRect().top - t.y; // Position ohne Versatz
+      t.y = t.weg * Math.max(0, Math.min(1, (oben - innerHeight * .55) / (innerHeight * .4)));
+      t.el.style.transform = `translateY(${t.y}px)`;
+    }
+  }
+  addEventListener('scroll', schwung, { passive:true });
+  addEventListener('resize', schwung);
+  schwung();
+
+  addEventListener('scroll', blende, { passive:true });
+  addEventListener('resize', blende);
+  blende();
+</script>
 </body>
 </html>
