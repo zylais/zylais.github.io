@@ -72,6 +72,8 @@
   figure.weg { display:none; }
   figcaption p { margin:2px 0 0; color:var(--muted); }
   section .cta { margin:0; }
+  .intro > .status { position:absolute; left:24px; top:24px; }
+  .status::before { content:""; display:inline-block; width:8px; height:8px; margin-right:8px; border-radius:50%; background:#5fd38a; }
   @media print { body { display:none; } }
 </style>
 <script>
@@ -150,6 +152,7 @@
 <body>
 <nav class="nav"><a href="#work">Portfolio</a><a href="#about">About</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
 <div class="intro">
+  <a class="button status" href="https://discord.com/users/373836478276698112" target="_blank" rel="noopener">Commissions open</a>
   <img class="avatar" src="avatar.png" alt="" onerror="this.remove()">
   <h1>zylais</h1>
   <p class="lead">Crafting worlds. Creating experiences.</p>
