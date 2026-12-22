@@ -75,7 +75,7 @@
   .cta .button { display:inline-block; }
   @media (max-width:600px) { .cta { padding:24px 18px; background:linear-gradient(135deg,#121114 45%,#5f483b); } .cta h3 { font-size:1.35rem; } }
   /* Startbildschirm nur mit Banner */
-  .intro { height:100vh; height:100svh; background:linear-gradient(transparent 75%,#08090b), url("banner.png") center/cover, #08090b; }
+  .intro { height:100vh; height:100svh; background:url("banner.png") center/cover, #08090b; }
   @media (max-width:600px) { .intro { background:url("banner.png") center/100% auto no-repeat, #08090b; } }
   header { min-height:0; padding:20px 20px 90px; background:none; }
   @media print { body { display:none; } }
@@ -245,6 +245,7 @@ Building, Terraforming, Map making, Organics / statues, Interiors, Renders / thu
   function blende() {
     const p = Math.min(1, scrollY / (innerHeight * .8));
     seite.style.opacity = p;
+    document.querySelector('.intro').style.opacity = 1 - p; // Banner blendet aus
     seite.style.filter = p < 1 ? `brightness(${.15 + .85 * p})` : '';
   }
   // Einzelne Elemente starten etwas tiefer und holen beim Scrollen auf
