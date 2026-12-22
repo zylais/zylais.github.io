@@ -89,6 +89,9 @@
   .social a::after { content:attr(data-tip); position:absolute; left:0; top:54px; white-space:nowrap; padding:8px 14px; border:1px solid var(--accent); border-radius:12px;
     background:var(--card); color:var(--text); font-size:.8rem; font-weight:600; opacity:0; visibility:hidden; transform:translateY(-6px); transition:.25s; pointer-events:none; }
   .social a:hover::after, .social a:focus-visible::after { opacity:1; visibility:visible; transform:none; }
+  /* "translate" statt "transform", weil transform schon vom Scroll-Effekt benutzt wird */
+  .cta .button { transition:translate .2s,background .2s,border-color .2s; }
+  .cta .button:hover, .cta .button:focus-visible { translate:0 -3px; }
   @media print { body { display:none; } }
 </style>
 <script>
