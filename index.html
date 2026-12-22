@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Portfolio of zylais</title>
+<title>zylais | Minecraft Builder &amp; Terraformer</title>
+<meta name="description" content="Portfolio of zylais, a Minecraft builder and terraformer from Germany. Spawns, maps, organics and interiors. Commissions open.">
 <style>
   :root { --bg:#0c0c0f; --card:#17161a; --line:#2b282d; --text:#ece9e4; --muted:#a9a39d; --accent:#c09a7c; }
   * { box-sizing:border-box; }
@@ -52,6 +53,25 @@
     .galerie { grid-template-columns:minmax(0,266px); }
     .cta { padding:28px 20px; }
   }
+  html { scroll-behavior:smooth; }
+  section, footer { scroll-margin-top:70px; }
+  .intro { overflow:hidden; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:24px; position:relative; }
+  .intro::before { content:""; position:absolute; inset:0; background:rgba(8,8,10,.55); }
+  .intro > * { position:relative; }
+  .intro h1 { margin:8px 0 0; font-size:clamp(3rem,10vw,5.5rem); line-height:1.1; }
+  .intro .lead { margin:28px 0 0; font-size:1.3rem; font-weight:600; }
+  .intro p { max-width:52ch; }
+  .intro .buttons { justify-content:center; }
+  .nav { position:fixed; top:0; left:0; right:0; z-index:5; display:flex; flex-wrap:wrap; justify-content:center; gap:4px 24px; padding:12px; background:rgba(12,12,15,.92); border-bottom:1px solid var(--line); opacity:0; visibility:hidden; }
+  .nav a, footer a { color:var(--text); text-decoration:none; font-size:.9rem; }
+  .nav a:hover, footer a:hover { color:var(--accent); }
+  main { padding-top:40px; }
+  .filter { justify-content:center; margin-bottom:20px; }
+  button.button { font-family:inherit; cursor:pointer; }
+  .button[aria-pressed="true"] { border-color:var(--accent); color:var(--accent); }
+  figure.weg { display:none; }
+  figcaption p { margin:2px 0 0; color:var(--muted); }
+  section .cta { margin:0; }
   @media print { body { display:none; } }
 </style>
 <script>
@@ -128,89 +148,92 @@
 </script>
 </head>
 <body>
-<div class="intro" role="img" aria-label="zylais Banner"></div>
+<nav class="nav"><a href="#work">Portfolio</a><a href="#about">About</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
+<div class="intro">
+  <img class="avatar" src="avatar.png" alt="" onerror="this.remove()">
+  <h1>zylais</h1>
+  <p class="lead">Crafting worlds. Creating experiences.</p>
+  <p>Minecraft builder &amp; terraformer. Turning creative ideas into detailed, immersive environments. Building since 2014.</p>
+  <div class="buttons"><a class="button main" href="#work">View my work</a><a class="button" href="#contact">Commission me</a></div>
+</div>
 <main>
-  <header>
-    <img class="avatar" src="avatar.png" alt="" onerror="this.remove()">
-    <div>
-      <nav class="buttons">
-        <a class="button main" href="https://discord.com/users/373836478276698112" target="_blank" rel="noopener">Commissions: OPEN</a>
-        <a class="button" href="https://www.instagram.com/zylais/" target="_blank" rel="noopener">Instagram ↗</a>
-        <a class="button" href="https://discord.com/users/373836478276698112" target="_blank" rel="noopener">Message ↗</a>
-      </nav>
+  <section id="work">
+    <h2>Portfolio</h2>
+    <div class="buttons filter"><button class="button" data-f="all" aria-pressed="true">All</button><button class="button" data-f="architecture" aria-pressed="false">Architecture</button><button class="button" data-f="organics" aria-pressed="false">Organics</button><button class="button" data-f="terrain" aria-pressed="false">Terrain</button></div>
+    
+    <div class="galerie">
+      <figure data-cat="architecture" class="gross">
+        <img src="Bild10pre.png" alt="Build 10" onerror="ersatz(this)">
+        <figcaption><strong>dystopian cyberpunk</strong><p>A large dystopian cyberpunk scene.</p></figcaption>
+      </figure>
+      <figure data-cat="architecture">
+        <img loading="lazy" decoding="async" src="Bild11pre.png" alt="Build 11" onerror="ersatz(this)">
+        <figcaption><strong>dystopian factory</strong><p>Industrial setting with a dystopian mood.</p></figcaption>
+      </figure>
+      <figure data-cat="architecture">
+        <img loading="lazy" decoding="async" src="Bild12pre.png" alt="Build 12" onerror="ersatz(this)">
+        <figcaption><strong>cyberpunk city</strong><p>A city in cyberpunk style.</p></figcaption>
+      </figure>
+      <figure data-cat="organics architecture">
+        <img loading="lazy" decoding="async" src="Bild6pre.png" alt="Build 6" onerror="ersatz(this)">
+        <figcaption><strong>tree house - collab w blitzbolts</strong><p>A tree house, built together with blitzbolts.</p></figcaption>
+      </figure>
+      <figure data-cat="architecture">
+        <img loading="lazy" decoding="async" src="Bild1pre.png" alt="Build 1" onerror="ersatz(this)">
+        <figcaption><strong>nether imp outpost</strong><p>An imp outpost in the Nether.</p></figcaption>
+      </figure>
+      <figure data-cat="architecture">
+        <img loading="lazy" decoding="async" src="Bild8pre.png" alt="Build 8" onerror="ersatz(this)">
+        <figcaption><strong>dystopian factory [interior]</strong><p>Interior of the dystopian factory.</p></figcaption>
+      </figure>
+      <figure data-cat="architecture terrain">
+        <img loading="lazy" decoding="async" src="Bild9pre.png" alt="Build 9" onerror="ersatz(this)">
+        <figcaption><strong>greek temple</strong><p>A temple in Greek style.</p></figcaption>
+      </figure>
+      <figure data-cat="architecture">
+        <img loading="lazy" decoding="async" src="Bild5pre.png" alt="Build 5" onerror="ersatz(this)">
+        <figcaption><strong>japanese floating temple</strong><p>A floating temple in Japanese style.</p></figcaption>
+      </figure>
+      <figure data-cat="organics">
+        <img loading="lazy" decoding="async" src="Bild3pre.png" alt="Build 3" onerror="ersatz(this)">
+        <figcaption><strong>lotusblossom girl</strong><p>Organic build of a girl with lotus blossoms.</p></figcaption>
+      </figure>
+      <figure data-cat="organics">
+        <img loading="lazy" decoding="async" src="Bild4pre.png" alt="Build 4" onerror="ersatz(this)">
+        <figcaption><strong>magical frozen tree</strong><p>A frozen tree with a magical touch.</p></figcaption>
+      </figure>
+      <figure data-cat="architecture">
+        <img loading="lazy" decoding="async" src="Bild2pre.png" alt="Build 2" onerror="ersatz(this)">
+        <figcaption><strong>solarpunk walking house</strong><p>A walking house in solarpunk style.</p></figcaption>
+      </figure>
+      <figure data-cat="organics architecture">
+        <img loading="lazy" decoding="async" src="Bild7pre.png" alt="Build 7" onerror="ersatz(this)">
+        <figcaption><strong>bird cage spawn</strong><p>A spawn shaped around a bird cage.</p></figcaption>
+      </figure>
     </div>
-  </header>
+  </section>
 
-  <section>
+  <section id="about">
     <h2>About</h2>
     <p>Hello there! My name is zylais, and I'm a 24 year old builder from Germany. I've been building since 2014, so you could say I've been around quite a while.</p>
     <p>I'm happy to build you anything you imagine! I do spawns, maps, backgrounds, organics and so much more - just hit me up with a message, and we can figure something out together!</p>
     <p>If you've got any questions, feel free to ask them as well :) I'm always glad to help!</p>
+    </section>
+  <section id="services">
+    <h2>Services</h2>
     <ul class="services" aria-label="Services">
       <li>Building</li><li>Terraforming</li><li>Map making</li><li>Organics / statues</li><li>Interiors</li><li>Renders / thumbnails</li>
     </ul>
   </section>
-
-  <section>
-    <h2>Builds</h2>
-    <div class="galerie">
-      <figure class="gross">
-        <img src="Bild10pre.png" alt="Build 10" onerror="ersatz(this)">
-        <figcaption><strong>dystopian cyberpunk</strong></figcaption>
-      </figure>
-      <div class="cta">
-        <h3>Let's get in touch</h3>
-        <p>Got an idea for a build? Tell me about it and we'll figure it out together.</p>
-        <a class="button main" href="https://discord.com/users/373836478276698112" target="_blank" rel="noopener">Message ↗</a>
-      </div>
-      <figure>
-        <img src="Bild11pre.png" alt="Build 11" onerror="ersatz(this)">
-        <figcaption><strong>dystopian factory</strong></figcaption>
-      </figure>
-      <figure>
-        <img src="Bild12pre.png" alt="Build 12" onerror="ersatz(this)">
-        <figcaption><strong>cyberpunk city</strong></figcaption>
-      </figure>
-      <figure>
-        <img src="Bild6pre.png" alt="Build 6" onerror="ersatz(this)">
-        <figcaption><strong>tree house - collab w blitzbolts</strong></figcaption>
-      </figure>
-      <figure>
-        <img src="Bild1pre.png" alt="Build 1" onerror="ersatz(this)">
-        <figcaption><strong>nether imp outpost</strong></figcaption>
-      </figure>
-      <figure>
-        <img src="Bild8pre.png" alt="Build 8" onerror="ersatz(this)">
-        <figcaption><strong>dystopian factory [interior]</strong></figcaption>
-      </figure>
-      <figure>
-        <img src="Bild9pre.png" alt="Build 9" onerror="ersatz(this)">
-        <figcaption><strong>greek temple</strong></figcaption>
-      </figure>
-      <figure>
-        <img src="Bild5pre.png" alt="Build 5" onerror="ersatz(this)">
-        <figcaption><strong>japanese floating temple</strong></figcaption>
-      </figure>
-      <figure>
-        <img src="Bild3pre.png" alt="Build 3" onerror="ersatz(this)">
-        <figcaption><strong>lotusblossom girl</strong></figcaption>
-      </figure>
-      <figure>
-        <img src="Bild4pre.png" alt="Build 4" onerror="ersatz(this)">
-        <figcaption><strong>magical frozen tree</strong></figcaption>
-      </figure>
-      <figure>
-        <img src="Bild2pre.png" alt="Build 2" onerror="ersatz(this)">
-        <figcaption><strong>solarpunk walking house</strong></figcaption>
-      </figure>
-      <figure>
-        <img src="Bild7pre.png" alt="Build 7" onerror="ersatz(this)">
-        <figcaption><strong>bird cage spawn</strong></figcaption>
-      </figure>
+  <section id="contact">
+    <div class="cta">
+      <h3>Have a project in mind?</h3>
+      <p>Custom builds, server spawns &amp; hubs, maps, terraforming and organics. Commissions are open.</p>
+      <a class="button main" href="https://discord.com/users/373836478276698112" target="_blank" rel="noopener">Start a commission →</a>
     </div>
   </section>
 
-  <footer>Not an official Minecraft website. Not affiliated with Mojang or Microsoft.</footer>
+  <footer><p><a href="https://discord.com/users/373836478276698112" target="_blank" rel="noopener">Discord</a> · <a href="https://www.instagram.com/zylais/" target="_blank" rel="noopener">Instagram</a></p>© 2026 zylais. Not an official Minecraft website. Not affiliated with Mojang or Microsoft.</footer>
 </main>
 <script>
   // Seite beim Scrollen von dunkel nach hell einblenden
@@ -218,6 +241,10 @@
   function blende() {
     const p = Math.min(1, scrollY / (innerHeight * .8));
     seite.style.opacity = p;
+    const nav = document.querySelector('.nav');
+    nav.style.opacity = p;
+    nav.style.visibility = p > 0 ? 'visible' : 'hidden';
+    document.querySelectorAll('.intro .button').forEach((k, i) => k.style.transform = `translateX(${(i ? 1 : -1) * scrollY * .35}px)`); // nach aussen
     document.querySelector('.intro').style.opacity = 1 - p; // Banner blendet aus
     seite.style.filter = p < 1 ? `brightness(${.15 + .85 * p})` : '';
   }
@@ -227,7 +254,7 @@
     document.querySelectorAll(auswahl).forEach((el, i) => teile.push({ el, weg: weg(i), y: 0 }));
   }
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    merke('header .button', i => 30 + i * 30);
+    merke('.filter .button', i => 20 + i * 15);
     merke('h2', () => 40);
     merke('.cta h3', () => 30);
     merke('.cta .button', () => 60);
@@ -246,6 +273,13 @@
   addEventListener('scroll', blende, { passive:true });
   addEventListener('resize', blende);
   blende();
+</script>
+<script>
+  // Portfolio nach Kategorie filtern
+  document.querySelectorAll('.filter button').forEach(k => k.addEventListener('click', () => {
+    document.querySelectorAll('.filter button').forEach(x => x.setAttribute('aria-pressed', x === k));
+    document.querySelectorAll('figure').forEach(f => f.classList.toggle('weg', k.dataset.f !== 'all' && !f.dataset.cat.split(' ').includes(k.dataset.f)));
+  }));
 </script>
 </body>
 </html>
