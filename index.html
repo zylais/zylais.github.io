@@ -92,6 +92,11 @@
   /* "translate" statt "transform", weil transform schon vom Scroll-Effekt benutzt wird */
   .cta .button { transition:translate .2s,background .2s,border-color .2s; }
   .cta .button:hover, .cta .button:focus-visible { translate:0 -3px; }
+  /* Beschreibung erst beim Hovern, nur auf Geraeten mit Maus */
+  @media (hover:hover) {
+    figcaption p { opacity:0; translate:0 4px; transition:opacity .25s,translate .25s; }
+    figure:hover figcaption p { opacity:1; translate:0 0; }
+  }
   @media print { body { display:none; } }
 </style>
 <script>
@@ -245,15 +250,15 @@
       </figure>
       <figure data-cat="architecture terrain">
         <img loading="lazy" decoding="async" src="Bild13pre.png" alt="Build 13" onerror="ersatz(this)">
-        <figcaption><strong>aztec island</strong></figcaption>
+        <figcaption><strong>aztec island</strong><p>An island with Aztec-inspired architecture.</p></figcaption>
       </figure>
       <figure data-cat="architecture terrain">
         <img loading="lazy" decoding="async" src="Bild14pre.png" alt="Build 14" onerror="ersatz(this)">
-        <figcaption><strong>forgotten temple</strong></figcaption>
+        <figcaption><strong>forgotten temple</strong><p>An old temple that time has left behind.</p></figcaption>
       </figure>
       <figure data-cat="architecture terrain">
         <img loading="lazy" decoding="async" src="Bild15pre.png" alt="Build 15" onerror="ersatz(this)">
-        <figcaption><strong>greek'ish oasis</strong></figcaption>
+        <figcaption><strong>greek'ish oasis</strong><p>An oasis with a Greek-inspired touch.</p></figcaption>
       </figure>
     </div>
   </section>
