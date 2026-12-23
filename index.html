@@ -97,8 +97,34 @@
     figcaption p { opacity:0; translate:0 4px; transition:opacity .25s,translate .25s; }
     figure:hover figcaption p { opacity:1; translate:0 0; }
   }
+  /* Umschalter in der oberen Leiste */
+  .tools { position:absolute; right:12px; top:50%; translate:0 -50%; display:flex; gap:8px; }
+  @media (max-width:800px) { .tools { position:static; translate:none; width:100%; justify-content:center; } }
+  .tool { display:grid; place-items:center; width:40px; height:34px; padding:0; border:1px solid var(--line); border-radius:10px; background:var(--card); color:var(--text); cursor:pointer; }
+  .tool:hover, .tool:focus-visible { border-color:var(--accent); color:var(--accent); }
+  .tool svg { width:18px; height:18px; }
+  .tool svg.flag, .lang-menu svg { display:block; width:24px; height:16px; border-radius:2px; }
+  .sun, [data-theme="light"] .moon { display:none; }
+  [data-theme="light"] .sun { display:block; }
+  .lang { position:relative; }
+  .lang-menu { position:absolute; top:40px; left:50%; translate:-50% 0; margin:0; padding:4px; list-style:none; display:grid; gap:4px; background:var(--card); border:1px solid var(--line); border-radius:12px; }
+  .lang-menu[hidden] { display:none; }
+  .lang-menu button[aria-current="true"] { border-color:var(--accent); }
+  /* Heller Modus */
+  :root[data-theme="light"] { --bg:#f4f1ec; --card:#fff; --line:#ddd6cd; --text:#1f1c1a; --muted:#625a53; --accent:#8a5f3f; }
+  [data-theme="light"] body::before { background:linear-gradient(rgba(244,241,236,.85),rgba(244,241,236,.85)), url("background.png") center/cover, url("background.jpg") center/cover, var(--bg); }
+  [data-theme="light"] main { background:rgba(252,250,247,.95); }
+  [data-theme="light"] .nav { background:rgba(250,248,244,.94); }
+  [data-theme="light"] .button.main { color:#fff; }
+  [data-theme="light"] .button.main:hover { background:#6f4a30; }
+  /* Startbild bleibt auch im hellen Modus dunkel */
+  .intro { --card:#17161a; --line:#2b282d; --text:#ece9e4; --accent:#c09a7c; color:var(--text); }
   @media print { body { display:none; } }
 </style>
+<script>
+  // Gespeichertes Design sofort setzen, damit nichts aufblitzt
+  try { if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+</script>
 <script>
   // Reihenfolge: Vorschau .png, Vorschau .jpg, Original .png, Original .jpg, sonst ausblenden
   function ersatz(img) {
@@ -173,7 +199,7 @@
 </script>
 </head>
 <body>
-<nav class="nav"><a href="#about">About</a><a href="#contact">Commission</a><a href="#work">Portfolio</a><a href="#services">Services</a></nav>
+<nav class="nav"><a href="#about">About</a><a href="#contact">Commission</a><a href="#work">Portfolio</a><a href="#services">Services</a><div class="tools"><button type="button" class="tool theme" aria-label="Dark mode" aria-pressed="true"><svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 14.5A9 9 0 0 1 9.500 3a9 9 0 1 0 11.500 11.500z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button><div class="lang"><button type="button" class="tool lang-button" aria-label="Language" aria-expanded="false"><svg class="flag" viewBox="0 0 60 40" preserveAspectRatio="none" aria-hidden="true"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="M0 0l60 40M60 0L0 40"/><path stroke="#C8102E" stroke-width="3" d="M0 0l60 40M60 0L0 40"/><path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#C8102E" stroke-width="8" d="M30 0v40M0 20h60"/></svg></button><ul class="lang-menu" hidden><li><button type="button" class="tool" data-lang="en" lang="en" aria-label="English"><svg class="flag" viewBox="0 0 60 40" preserveAspectRatio="none" aria-hidden="true"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="M0 0l60 40M60 0L0 40"/><path stroke="#C8102E" stroke-width="3" d="M0 0l60 40M60 0L0 40"/><path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#C8102E" stroke-width="8" d="M30 0v40M0 20h60"/></svg></button></li><li><button type="button" class="tool" data-lang="de" lang="de" aria-label="Deutsch"><svg class="flag" viewBox="0 0 3 3" preserveAspectRatio="none" aria-hidden="true"><path fill="#000" d="M0 0h3v1H0z"/><path fill="#D00" d="M0 1h3v1H0z"/><path fill="#FFCE00" d="M0 2h3v1H0z"/></svg></button></li><li><button type="button" class="tool" data-lang="fr" lang="fr" aria-label="Français"><svg class="flag" viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><path fill="#002654" d="M0 0h1v2H0z"/><path fill="#fff" d="M1 0h1v2H1z"/><path fill="#CE1126" d="M2 0h1v2H2z"/></svg></button></li><li><button type="button" class="tool" data-lang="es" lang="es" aria-label="Español"><svg class="flag" viewBox="0 0 3 4" preserveAspectRatio="none" aria-hidden="true"><path fill="#AA151B" d="M0 0h3v4H0z"/><path fill="#F1BF00" d="M0 1h3v2H0z"/></svg></button></li></ul></div></div></nav>
 <div class="intro">
   <nav class="social"><a href="https://www.instagram.com/zylais/" target="_blank" rel="noopener" aria-label="Instagram" data-tip="Click to get to my Instagram" style="--icon:url(data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+SW5zdGFncmFtPC90aXRsZT48cGF0aCBkPSJNNy4wMzAxLjA4NGMtMS4yNzY4LjA2MDItMi4xNDg3LjI2NC0yLjkxMS41NjM0LS43ODg4LjMwNzUtMS40NTc1LjcyLTIuMTIyOCAxLjM4NzctLjY2NTIuNjY3Ny0xLjA3NSAxLjMzNjgtMS4zODAyIDIuMTI3LS4yOTU0Ljc2MzgtLjQ5NTYgMS42MzY1LS41NTIgMi45MTQtLjA1NjQgMS4yNzc1LS4wNjg5IDEuNjg4Mi0uMDYyNiA0Ljk0Ny4wMDYyIDMuMjU4Ni4wMjA2IDMuNjY3MS4wODI1IDQuOTQ3My4wNjEgMS4yNzY1LjI2NCAyLjE0ODIuNTYzNSAyLjkxMDcuMzA4Ljc4ODkuNzIgMS40NTczIDEuMzg4IDIuMTIyOC42Njc5LjY2NTUgMS4zMzY1IDEuMDc0MyAyLjEyODUgMS4zOC43NjMyLjI5NSAxLjYzNjEuNDk2MSAyLjkxMzQuNTUyIDEuMjc3My4wNTYgMS42ODg0LjA2OSA0Ljk0NjIuMDYyNyAzLjI1NzgtLjAwNjIgMy42NjgtLjAyMDcgNC45NDc4LS4wODE0IDEuMjgtLjA2MDcgMi4xNDctLjI2NTIgMi45MDk4LS41NjMzLjc4ODktLjMwODYgMS40NTc4LS43MiAyLjEyMjgtMS4zODgxLjY2NS0uNjY4MiAxLjA3NDUtMS4zMzc4IDEuMzc5NS0yLjEyODQuMjk1Ny0uNzYzMi40OTY2LTEuNjM2LjU1Mi0yLjkxMjQuMDU2LTEuMjgwOS4wNjkyLTEuNjg5OC4wNjMtNC45NDgtLjAwNjMtMy4yNTgzLS4wMjEtMy42NjY4LS4wODE3LTQuOTQ2NS0uMDYwNy0xLjI3OTctLjI2NC0yLjE0ODctLjU2MzMtMi45MTE3LS4zMDg0LS43ODg5LS43Mi0xLjQ1NjgtMS4zODc2LTIuMTIyOEMyMS4yOTgyIDEuMzMgMjAuNjI4LjkyMDggMTkuODM3OC42MTY1IDE5LjA3NC4zMjEgMTguMjAxNy4xMTk3IDE2LjkyNDQuMDY0NSAxNS42NDcxLjAwOTMgMTUuMjM2LS4wMDUgMTEuOTc3LjAwMTQgOC43MTguMDA3NiA4LjMxLjAyMTUgNy4wMzAxLjA4MzltLjE0MDIgMjEuNjkzMmMtMS4xNy0uMDUwOS0xLjgwNTMtLjI0NTMtMi4yMjg3LS40MDgtLjU2MDYtLjIxNi0uOTYtLjQ3NzEtMS4zODE5LS44OTUtLjQyMi0uNDE3OC0uNjgxMS0uODE4Ni0uOS0xLjM3OC0uMTY0NC0uNDIzNC0uMzYyNC0xLjA1OC0uNDE3MS0yLjIyOC0uMDU5NS0xLjI2NDUtLjA3Mi0xLjY0NDItLjA3OS00Ljg0OC0uMDA3LTMuMjAzNy4wMDUzLTMuNTgzLjA2MDctNC44NDguMDUtMS4xNjkuMjQ1Ni0xLjgwNS40MDgtMi4yMjgyLjIxNi0uNTYxMy40NzYyLS45Ni44OTUtMS4zODE2LjQxODgtLjQyMTcuODE4NC0uNjgxNCAxLjM3ODMtLjkwMDMuNDIzLS4xNjUxIDEuMDU3NS0uMzYxNCAyLjIyNy0uNDE3MSAxLjI2NTUtLjA2IDEuNjQ0Ny0uMDcyIDQuODQ4LS4wNzkgMy4yMDMzLS4wMDcgMy41ODM1LjAwNSA0Ljg0OTUuMDYwOCAxLjE2OS4wNTA4IDEuODA1My4yNDQ1IDIuMjI4LjQwOC41NjA4LjIxNi45Ni40NzU0IDEuMzgxNi44OTUuNDIxNy40MTk0LjY4MTYuODE3Ni45MDA1IDEuMzc4Ny4xNjUzLjQyMTcuMzYxNyAxLjA1Ni40MTY5IDIuMjI2My4wNjAyIDEuMjY1NS4wNzM5IDEuNjQ1LjA3OTYgNC44NDguMDA1OCAzLjIwMy0uMDA1NSAzLjU4MzQtLjA2MSA0Ljg0OC0uMDUxIDEuMTctLjI0NSAxLjgwNTUtLjQwOCAyLjIyOTQtLjIxNi41NjA0LS40NzYzLjk2LS44OTU0IDEuMzgxNC0uNDE5LjQyMTUtLjgxODEuNjgxMS0xLjM3ODMuOS0uNDIyNC4xNjQ5LTEuMDU3Ny4zNjE3LTIuMjI2Mi40MTc0LTEuMjY1Ni4wNTk1LTEuNjQ0OC4wNzItNC44NDkzLjA3OS0zLjIwNDUuMDA3LTMuNTgyNS0uMDA2LTQuODQ4LS4wNjA4TTE2Ljk1MyA1LjU4NjRBMS40NCAxLjQ0IDAgMSAwIDE4LjM5IDQuMTQ0YTEuNDQgMS40NCAwIDAgMC0xLjQzNyAxLjQ0MjRNNS44Mzg1IDEyLjAxMmMuMDA2NyAzLjQwMzIgMi43NzA2IDYuMTU1NyA2LjE3MyA2LjE0OTMgMy40MDI2LS4wMDY1IDYuMTU3LTIuNzcwMSA2LjE1MDYtNi4xNzMzLS4wMDY1LTMuNDAzMi0yLjc3MS02LjE1NjUtNi4xNzQtNi4xNDk4LTMuNDAzLjAwNjctNi4xNTYgMi43NzEtNi4xNDk2IDYuMTczOE04IDEyLjAwNzdhNCA0IDAgMSAxIDQuMDA4IDMuOTkyMUEzLjk5OTYgMy45OTk2IDAgMCAxIDggMTIuMDA3NyIvPjwvc3ZnPg==)"></a><a href="https://ko-fi.com/zylais" target="_blank" rel="noopener" aria-label="Ko-fi" data-tip="Click to get to my Ko-fi" style="--icon:url(data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+S28tZmk8L3RpdGxlPjxwYXRoIGQ9Ik0xMS4zNTEgMi43MTVjLTIuNyAwLTQuOTg2LjAyNS02LjgzLjI2QzIuMDc4IDMuMjg1IDAgNS4xNTQgMCA4LjYxYzAgMy41MDYuMTgyIDYuMTMgMS41ODUgOC40OTMgMS41ODQgMi43MDEgNC4yMzMgNC4xODIgNy42NjIgNC4xODJoLjgzYzQuMjA5IDAgNi40OTQtMi4yMzQgNy42MzctNGE5LjUgOS41IDAgMCAwIDEuMDkxLTIuMzM4QzIxLjc5MiAxNC42ODggMjQgMTIuMjIgMjQgOS4yMDh2LS40MTVjMC0zLjI0Ny0yLjEzLTUuNTA3LTUuNzkyLTUuODctMS41NTgtLjE1Ni0yLjY1LS4yMDgtNi44NTctLjIwOG0wIDEuOTQ3YzQuMjA4IDAgNS4wOS4wNTIgNi41NzEuMTgyIDIuNjI0LjMxMSA0LjEzIDEuNTg0IDQuMTMgNHYuMzljMCAyLjE1Ni0xLjc5MiAzLjg0NC0zLjg3IDMuODQ0aC0uOTM1bC0uMTU2LjY0OWMtLjIwOCAxLjAxMy0uNTk3IDEuODE4LTEuMDM5IDIuNTQ2LS45MDkgMS40MjgtMi41NDUgMy4wNjQtNS45MjIgMy4wNjRoLS44MDVjLTIuNTcxIDAtNC44MzEtLjg4My02LjA3OC0zLjE5NS0xLjA5LTItMS4yOTgtNC4xNTUtMS4yOTgtNy41MDYgMC0yLjE4MS44NTctMy40MDIgMy4wMTItMy43MTQgMS41MzMtLjIzMyAzLjU1OS0uMjYgNi4zOS0uMjZtNi41NDcgMi4yODdjLS40MTYgMC0uNjUuMjM0LS42NS41NDZ2Mi45MzVjMCAuMzExLjIzNC41NDUuNjUuNTQ1IDEuMzI0IDAgMi4wNTEtLjc1NCAyLjA1MS0ycy0uNzI3LTIuMDI2LTIuMDUyLTIuMDI2bS0xMC4zOS4xODJjLTEuODE4IDAtMy4wMTMgMS40OC0zLjAxMyAzLjE0MiAwIDEuNTMzLjg1OCAyLjg1NyAxLjk0OSAzLjg5Ny43MjcuNzAxIDEuODcgMS40MjkgMi42NDkgMS44OTZhMS40NyAxLjQ3IDAgMCAwIDEuNTA3IDBjLjc4LS40NjcgMS45MjItMS4xOTUgMi42MjMtMS44OTYgMS4xMTctMS4wMzkgMS45NzQtMi4zNjQgMS45NzQtMy44OTcgMC0xLjY2Mi0xLjI0Ny0zLjE0Mi0zLjAzOS0zLjE0Mi0xLjA2NSAwLTEuNzkyLjU0NS0yLjMzOCAxLjI5OC0uNDkzLS43NTMtMS4yNDYtMS4yOTgtMi4zMTItMS4yOTgiLz48L3N2Zz4=)"></a><a href="https://discord.com/users/373836478276698112" target="_blank" rel="noopener" aria-label="Discord" data-tip="Click to get to my Discord" style="--icon:url(data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+RGlzY29yZDwvdGl0bGU+PHBhdGggZD0iTTIwLjMxNyA0LjM2OThhMTkuNzkxMyAxOS43OTEzIDAgMDAtNC44ODUxLTEuNTE1Mi4wNzQxLjA3NDEgMCAwMC0uMDc4NS4wMzcxYy0uMjExLjM3NTMtLjQ0NDcuODY0OC0uNjA4MyAxLjI0OTUtMS44NDQ3LS4yNzYyLTMuNjgtLjI3NjItNS40ODY4IDAtLjE2MzYtLjM5MzMtLjQwNTgtLjg3NDItLjYxNzctMS4yNDk1YS4wNzcuMDc3IDAgMDAtLjA3ODUtLjAzNyAxOS43MzYzIDE5LjczNjMgMCAwMC00Ljg4NTIgMS41MTUuMDY5OS4wNjk5IDAgMDAtLjAzMjEuMDI3N0MuNTMzNCA5LjA0NTgtLjMxOSAxMy41Nzk5LjA5OTIgMTguMDU3OGEuMDgyNC4wODI0IDAgMDAuMDMxMi4wNTYxYzIuMDUyOCAxLjUwNzYgNC4wNDEzIDIuNDIyOCA1Ljk5MjkgMy4wMjk0YS4wNzc3LjA3NzcgMCAwMC4wODQyLS4wMjc2Yy40NjE2LS42MzA0Ljg3MzEtMS4yOTUyIDEuMjI2LTEuOTk0MmEuMDc2LjA3NiAwIDAwLS4wNDE2LS4xMDU3Yy0uNjUyOC0uMjQ3Ni0xLjI3NDMtLjU0OTUtMS44NzIyLS44OTIzYS4wNzcuMDc3IDAgMDEtLjAwNzYtLjEyNzdjLjEyNTgtLjA5NDMuMjUxNy0uMTkyMy4zNzE4LS4yOTE0YS4wNzQzLjA3NDMgMCAwMS4wNzc2LS4wMTA1YzMuOTI3OCAxLjc5MzMgOC4xOCAxLjc5MzMgMTIuMDYxNCAwYS4wNzM5LjA3MzkgMCAwMS4wNzg1LjAwOTVjLjEyMDIuMDk5LjI0Ni4xOTgxLjM3MjguMjkyNGEuMDc3LjA3NyAwIDAxLS4wMDY2LjEyNzYgMTIuMjk4NiAxMi4yOTg2IDAgMDEtMS44NzMuODkxNC4wNzY2LjA3NjYgMCAwMC0uMDQwNy4xMDY3Yy4zNjA0LjY5OC43NzE5IDEuMzYyOCAxLjIyNSAxLjk5MzJhLjA3Ni4wNzYgMCAwMC4wODQyLjAyODZjMS45NjEtLjYwNjcgMy45NDk1LTEuNTIxOSA2LjAwMjMtMy4wMjk0YS4wNzcuMDc3IDAgMDAuMDMxMy0uMDU1MmMuNTAwNC01LjE3Ny0uODM4Mi05LjY3MzktMy41NDg1LTEzLjY2MDRhLjA2MS4wNjEgMCAwMC0uMDMxMi0uMDI4NnpNOC4wMiAxNS4zMzEyYy0xLjE4MjUgMC0yLjE1NjktMS4wODU3LTIuMTU2OS0yLjQxOSAwLTEuMzMzMi45NTU1LTIuNDE4OSAyLjE1Ny0yLjQxODkgMS4yMTA4IDAgMi4xNzU3IDEuMDk1MiAyLjE1NjggMi40MTkgMCAxLjMzMzItLjk1NTUgMi40MTg5LTIuMTU2OSAyLjQxODl6bTcuOTc0OCAwYy0xLjE4MjUgMC0yLjE1NjktMS4wODU3LTIuMTU2OS0yLjQxOSAwLTEuMzMzMi45NTU0LTIuNDE4OSAyLjE1NjktMi40MTg5IDEuMjEwOCAwIDIuMTc1NyAxLjA5NTIgMi4xNTY4IDIuNDE5IDAgMS4zMzMyLS45NDYgMi40MTg5LTIuMTU2OCAyLjQxODlaIi8+PC9zdmc+)"></a></nav>
   <img class="avatar" tabindex="0" src="avatar.png" alt="" onerror="this.remove()">
@@ -289,7 +315,7 @@
     nav.style.visibility = p > 0 ? 'visible' : 'hidden';
     document.querySelectorAll('.intro .button').forEach((k, i) => k.style.transform = `translateX(${(i ? 1 : -1) * scrollY * .35}px)`); // nach aussen
     document.querySelector('.intro').style.opacity = 1 - p; // Banner blendet aus
-    seite.style.filter = p < 1 ? `brightness(${.15 + .85 * p})` : '';
+    seite.style.filter = p < 1 && document.documentElement.dataset.theme !== 'light' ? `brightness(${.15 + .85 * p})` : '';
   }
   // Einzelne Elemente starten etwas tiefer und holen beim Scrollen auf
   const teile = [];
@@ -326,6 +352,127 @@
     document.querySelectorAll('.filter button').forEach(x => x.setAttribute('aria-pressed', x === k));
     document.querySelectorAll('.galerie figure').forEach(f => f.classList.toggle('weg', k.dataset.f !== 'all' && !f.dataset.cat.split(' ').includes(k.dataset.f)));
   }));
+</script>
+<script>
+  // Dark/Lightmode
+  const wurzel = document.documentElement;
+  const themeKnopf = document.querySelector('.theme');
+  themeKnopf.setAttribute('aria-pressed', wurzel.dataset.theme !== 'light');
+  themeKnopf.addEventListener('click', () => {
+    const hell = wurzel.dataset.theme !== 'light';
+    wurzel.dataset.theme = hell ? 'light' : 'dark';
+    themeKnopf.setAttribute('aria-pressed', !hell);
+    try { localStorage.setItem('theme', wurzel.dataset.theme); } catch (e) {}
+    blende();
+  });
+
+  // Uebersetzungen: je Selektor die Texte in der Reihenfolge, in der sie auf der Seite stehen
+  const texte = {
+    de: {
+      '.nav > a': ['Über mich','Auftrag','Portfolio','Leistungen'],
+      '.hallo': ['Hi, ich bin zylais. Willkommen in meinem Portfolio!'],
+      '#about h2': ['Über mich'],
+      '#about p': ['Hallo! Ich heiße zylais, bin 24 Jahre alt und baue aus Deutschland. Ich baue seit 2014, bin also schon eine ganze Weile dabei.',
+        'Ich baue dir gern alles, was du dir vorstellst! Ich mache Spawns, Maps, Hintergründe, Organics und vieles mehr. Schreib mir einfach, dann finden wir gemeinsam etwas!',
+        'Wenn du Fragen hast, stell sie gern :) Ich helfe immer gern!'],
+      '.cta h3': ['Du hast ein Projekt im Kopf?','Noch eine Frage?'],
+      '.cta p': ['Individuelle Builds, Server-Spawns &amp; Hubs, Maps, Terraforming, Organics und alles, was du dir sonst vorstellen kannst. Aufträge sind <span style="color: green; font-weight: bold;">[offen]</span>.',
+        'Frag mich alles, was du willst, ich helfe immer gern!'],
+      '.cta .button': ['Auftrag starten →','Frag mich auf Discord →'],
+      '#work h2': ['Portfolio'],
+      '.filter button': ['Alle','Architektur','Organics','Terrain'],
+      'figcaption p': ['Eine große dystopische Cyberpunk-Szene.','Industriekulisse mit dystopischer Stimmung.','Eine Stadt im Cyberpunk-Stil.','Ein Baumhaus, gemeinsam mit blitzbolts gebaut.','Ein Außenposten der Imps im Nether.','Innenraum der dystopischen Fabrik.','Ein Tempel im griechischen Stil.','Ein schwebender Tempel im japanischen Stil.','Organic-Build eines Mädchens mit Lotusblüten.','Ein gefrorener Baum mit einem Hauch Magie.','Ein laufendes Haus im Solarpunk-Stil.','Ein Spawn in Form eines Vogelkäfigs.','Eine Insel mit aztekisch inspirierter Architektur.','Ein alter Tempel, den die Zeit vergessen hat.','Eine Oase mit griechischem Touch.'],
+      '#services h2': ['Leistungen'],
+      '.services li': ['Bauen','Terraforming','Map-Erstellung','Organics / Statuen','Innenräume','Renderings / Thumbnails'],
+      'footer p:first-child': ['Meine Links:'],
+      'footer': ['© 2026 zylais. Keine offizielle Minecraft-Website. Nicht mit Mojang oder Microsoft verbunden.'],
+      tips: ['Zu meinem Instagram','Zu meinem Ko-fi','Zu meinem Discord']
+    },
+    fr: {
+      '.nav > a': ['À propos','Commande','Portfolio','Services'],
+      '.hallo': ['Salut, moi c’est zylais, bienvenue sur mon portfolio !'],
+      '#about h2': ['À propos'],
+      '#about p': ['Bonjour ! Je m’appelle zylais, j’ai 24 ans et je suis builder en Allemagne. Je construis depuis 2014, on peut donc dire que je suis là depuis un moment.',
+        'Je construis avec plaisir tout ce que tu peux imaginer ! Spawns, maps, décors, organics et bien plus encore : envoie-moi un message et on trouvera une idée ensemble !',
+        'Si tu as des questions, n’hésite pas :) Je suis toujours ravi d’aider !'],
+      '.cta h3': ['Un projet en tête ?','Encore une question ?'],
+      '.cta p': ['Constructions sur mesure, spawns et hubs de serveur, maps, terraforming, organics et tout ce que tu peux imaginer. Les commandes sont <span style="color: green; font-weight: bold;">[ouvertes]</span>.',
+        'Pose-moi toutes tes questions, je suis toujours ravi d’aider !'],
+      '.cta .button': ['Passer commande →','Me contacter sur Discord →'],
+      '#work h2': ['Portfolio'],
+      '.filter button': ['Tout','Architecture','Organics','Terrain'],
+      'figcaption p': ['Une grande scène cyberpunk dystopique.','Un décor industriel à l’ambiance dystopique.','Une ville de style cyberpunk.','Une cabane dans les arbres, construite avec blitzbolts.','Un avant-poste de diablotins dans le Nether.','L’intérieur de l’usine dystopique.','Un temple de style grec.','Un temple flottant de style japonais.','Construction organique d’une fille aux fleurs de lotus.','Un arbre gelé avec une touche de magie.','Une maison qui marche, de style solarpunk.','Un spawn en forme de cage à oiseaux.','Une île à l’architecture d’inspiration aztèque.','Un vieux temple oublié par le temps.','Une oasis avec une touche grecque.'],
+      '#services h2': ['Services'],
+      '.services li': ['Construction','Terraforming','Création de maps','Organics / statues','Intérieurs','Rendus / miniatures'],
+      'footer p:first-child': ['Mes liens :'],
+      'footer': ['© 2026 zylais. Ceci n’est pas un site officiel Minecraft. Aucune affiliation avec Mojang ou Microsoft.'],
+      tips: ['Voir mon Instagram','Voir mon Ko-fi','Voir mon Discord']
+    },
+    es: {
+      '.nav > a': ['Sobre mí','Encargos','Portfolio','Servicios'],
+      '.hallo': ['¡Hola! Soy zylais, ¡bienvenido a mi portfolio!'],
+      '#about h2': ['Sobre mí'],
+      '#about p': ['¡Hola! Me llamo zylais, tengo 24 años y construyo desde Alemania. Construyo desde 2014, así que se puede decir que llevo bastante tiempo en esto.',
+        '¡Me encantará construir todo lo que imagines! Hago spawns, mapas, fondos, organics y mucho más. ¡Escríbeme y pensamos algo juntos!',
+        'Si tienes alguna pregunta, no dudes en hacerla :) ¡Siempre estoy encantado de ayudar!'],
+      '.cta h3': ['¿Tienes un proyecto en mente?','¿Aún tienes alguna duda?'],
+      '.cta p': ['Construcciones a medida, spawns y hubs para servidores, mapas, terraforming, organics y todo lo que puedas imaginar. Los encargos están <span style="color: green; font-weight: bold;">[abiertos]</span>.',
+        '¡Pregúntame lo que quieras, siempre estoy encantado de ayudar!'],
+      '.cta .button': ['Hacer un encargo →','Pregúntame en Discord →'],
+      '#work h2': ['Portfolio'],
+      '.filter button': ['Todo','Arquitectura','Organics','Terreno'],
+      'figcaption p': ['Una gran escena cyberpunk distópica.','Un entorno industrial de ambiente distópico.','Una ciudad de estilo cyberpunk.','Una casa del árbol, construida junto con blitzbolts.','Un puesto avanzado de diablillos en el Nether.','Interior de la fábrica distópica.','Un templo de estilo griego.','Un templo flotante de estilo japonés.','Construcción orgánica de una chica con flores de loto.','Un árbol helado con un toque mágico.','Una casa andante de estilo solarpunk.','Un spawn con forma de jaula de pájaros.','Una isla con arquitectura de inspiración azteca.','Un antiguo templo olvidado por el tiempo.','Un oasis con un toque griego.'],
+      '#services h2': ['Servicios'],
+      '.services li': ['Construcción','Terraforming','Creación de mapas','Organics / estatuas','Interiores','Renders / miniaturas'],
+      'footer p:first-child': ['Mis enlaces:'],
+      'footer': ['© 2026 zylais. No es un sitio web oficial de Minecraft. Sin afiliación con Mojang ni Microsoft.'],
+      tips: ['Ir a mi Instagram','Ir a mi Ko-fi','Ir a mi Discord']
+    }
+  };
+
+  // Der Footer-Text ist der letzte Textknoten im Footer, die Links bleiben unberuehrt
+  const fussText = document.querySelector('footer').lastChild;
+  const tipps = document.querySelectorAll('.social a');
+  const original = { tips: [...tipps].map(a => a.dataset.tip), footer: [fussText.textContent] };
+  for (const sel in texte.de) {
+    if (!original[sel]) original[sel] = [...document.querySelectorAll(sel)].map(el => el.innerHTML);
+  }
+
+  const langKnopf = document.querySelector('.lang-button');
+  const langMenu = document.querySelector('.lang-menu');
+  function menue(offen) {
+    langMenu.hidden = !offen;
+    langKnopf.setAttribute('aria-expanded', offen);
+  }
+  function sprache(code) {
+    if (code !== 'en' && !texte[code]) code = 'en';
+    const t = code === 'en' ? original : texte[code];
+    for (const sel in original) {
+      if (sel === 'tips') tipps.forEach((a, i) => a.dataset.tip = t.tips[i]);
+      else if (sel === 'footer') fussText.textContent = t.footer[0];
+      else document.querySelectorAll(sel).forEach((el, i) => el.innerHTML = t[sel][i]);
+    }
+    wurzel.lang = code;
+    langMenu.querySelectorAll('button').forEach(b => {
+      const aktiv = b.dataset.lang === code;
+      b.setAttribute('aria-current', aktiv);
+      if (aktiv) langKnopf.innerHTML = b.innerHTML;
+    });
+    try { localStorage.setItem('lang', code); } catch (e) {}
+    schwung();
+  }
+  langKnopf.addEventListener('click', () => menue(langMenu.hidden));
+  langMenu.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (b) { sprache(b.dataset.lang); menue(false); langKnopf.focus(); }
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('.lang')) menue(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') menue(false); });
+  addEventListener('scroll', () => { if (!scrollY) menue(false); }, { passive:true });
+
+  let gespeichert = 'en';
+  try { gespeichert = localStorage.getItem('lang') || 'en'; } catch (e) {}
+  sprache(gespeichert);
 </script>
 </body>
 </html>
