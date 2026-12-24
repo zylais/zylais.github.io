@@ -618,7 +618,7 @@
       'void main(){ float X = iso > .5 ? (p.x - p.z) * .7071 : p.x; float D = iso > .5 ? (p.x + p.z) * .7071 : p.z;' +
       ' gl_Position = vec4(X / s.x, (p.y * cos(a) - D * sin(a)) / s.y, -(D * cos(a) + p.y * sin(a)) / s.z, 1.); h = p.w / 255.; }';
     const fs = 'precision mediump float; uniform vec3 vorne, hinten; uniform float linie, o; varying float h;' +
-      'void main(){ gl_FragColor = vec4(mix(hinten, vorne, linie > .5 ? .62 : h), 1.); }';
+      'void main(){ gl_FragColor = vec4(mix(hinten, vorne, linie > .5 ? linie - 1. : h), 1.); }';
     const bauten = [];
     for (const c of document.querySelectorAll('.deko canvas')) {
       const gl = c.getContext('webgl', { antialias: true });
@@ -663,7 +663,7 @@
         gl.enable(gl.POLYGON_OFFSET_FILL);
         gl.uniform1f(b.l, 0); gl.drawArrays(gl.TRIANGLES, 0, +c.dataset.n);
         gl.disable(gl.POLYGON_OFFSET_FILL);
-        gl.uniform1f(b.l, 1); gl.drawArrays(gl.LINES, +c.dataset.n, +c.dataset.m);
+        gl.uniform1f(b.l, document.documentElement.dataset.theme === 'light' ? 1.62 : 1.4); gl.drawArrays(gl.LINES, +c.dataset.n, +c.dataset.m);
       }
     }
     function lauf() {
