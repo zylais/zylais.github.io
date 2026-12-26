@@ -169,6 +169,12 @@
   .legal-links { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0; }
   .legal-note { padding:12px 14px; border:1px solid var(--line); border-radius:10px; background:var(--card); font-size:.85rem; }
   @media(max-width:600px){ .legal-page { padding:22px 18px; } }
+  /* Kompaktere Darstellung des Impressums */
+  #impressum.legal-page { margin-top:32px; padding:20px 28px; }
+  #impressum h2 { margin-bottom:10px; }
+  #impressum h3 { margin:12px 0 3px; font-size:.95rem; }
+  #impressum p { margin:0 0 5px; line-height:1.5; }
+  @media(max-width:600px){ #impressum.legal-page { padding:18px; } }
 
 </style>
 <script>
@@ -368,20 +374,15 @@
   <section class="legal-page" id="impressum" lang="de" aria-labelledby="impressum-title">
     <h2 id="impressum-title">Impressum</h2>
     <p><strong>Jan Luca Freiherr von Eckardstein</strong><br>
-    geschäftlich auftretend unter „zylais builds“<br>
-    Dachstr. 2<br>
-    45355 Essen<br>
-    Deutschland</p>
-
+      Geschäftlich auftretend unter „zylais builds“<br>
+      Dachstr. 2, 45355 Essen, Deutschland
+    </p>
     <h3>Kontakt</h3>
-    <p>E-Mail: <a href="mailto:lucazylais@gmail.com">lucazylais@gmail.com</a></p>
-
+    <p><a href="mailto:lucazylais@gmail.com">lucazylais@gmail.com</a></p>
     <h3>Wirtschafts-Identifikationsnummer</h3>
     <p>DE476930374</p>
-
     <h3>Verbraucherstreitbeilegung</h3>
     <p>Ich bin nicht verpflichtet und nicht bereit, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
-
     <h3>Hinweis zu Minecraft</h3>
     <p>Diese Website steht in keiner Verbindung zu Mojang Studios oder Microsoft. Minecraft ist eine Marke von Microsoft.</p>
   </section>
