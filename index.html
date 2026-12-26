@@ -127,6 +127,14 @@
   .kontakt input:focus, .kontakt textarea:focus { outline:2px solid var(--accent); outline-offset:1px; }
   .kontakt .falle { display:none; }
   .hinweis { color:var(--muted); font-size:.75rem; }
+  .legal-accordion { margin-top: 1rem; }
+  .legal-accordion > summary { cursor: pointer; list-style: none; font-size: 1.15rem; font-weight: 700; padding: 1rem 1.2rem; border: 1px solid var(--line); border-radius: 12px; }
+  .legal-accordion > summary::-webkit-details-marker { display: none; }
+  .legal-accordion > summary::after { content: "+"; float: right; opacity: .7; }
+  .legal-accordion[open] > summary { margin-bottom: 1rem; }
+  .legal-accordion[open] > summary::after { content: "−"; }
+  .legal-accordion > :not(summary) { margin-left: .25rem; margin-right: .25rem; }
+
   .senden { justify-self:start; padding:9px 22px; font:inherit; font-size:.9rem; font-weight:600; cursor:pointer; border:1px solid var(--accent); border-radius:10px; background:var(--accent); color:#17110d; }
   .senden:disabled { opacity:.6; cursor:wait; }
   [data-theme="light"] .senden { color:#fff; }
@@ -360,6 +368,7 @@
   <section class="legal-page" id="impressum" lang="de" aria-labelledby="impressum-title">
     <h2 id="impressum-title">Impressum</h2>
     <p><strong>Jan Luca Freiherr von Eckardstein</strong><br>
+    geschäftlich auftretend unter „zylais builds“<br>
     Dachstr. 2<br>
     45355 Essen<br>
     Deutschland</p>
@@ -377,8 +386,8 @@
     <p>Diese Website steht in keiner Verbindung zu Mojang Studios oder Microsoft. Minecraft ist eine Marke von Microsoft.</p>
   </section>
 
-  <section class="legal-page" id="agb" lang="de" aria-labelledby="agb-title">
-    <h2 id="agb-title">Allgemeine Geschäftsbedingungen (AGB)</h2>
+  <details class="legal-accordion legal-page" id="agb" lang="de">
+    <summary id="agb-title">Allgemeine Geschäftsbedingungen (AGB)</summary>
     <p><strong>Stand: 26. Dezember 2026</strong></p>
     <h3>1. Geltungsbereich und Anbieter</h3>
     <p>Diese AGB gelten für individuell vereinbarte Leistungen von Jan Luca Freiherr von Eckardstein, auftretend unter „zylais builds“ (nachfolgend „Anbieter“), insbesondere Minecraft-Builds, Spawns, Hubs, Maps, Terraforming, Organics und Innenräume. Abweichende Bedingungen gelten nur, wenn sie ausdrücklich vereinbart wurden.</p>
@@ -403,19 +412,19 @@
     <p>Der Anbieter haftet unbeschränkt bei Vorsatz und grober Fahrlässigkeit sowie bei Schäden aus der Verletzung des Lebens, des Körpers oder der Gesundheit. Bei leicht fahrlässiger Verletzung wesentlicher Vertragspflichten ist die Haftung auf den vertragstypischen, vorhersehbaren Schaden begrenzt. Zwingende gesetzliche Haftung bleibt unberührt.</p>
     <h3>10. Schlussbestimmungen</h3>
     <p>Es gilt deutsches Recht. Gegenüber Verbrauchern gilt diese Rechtswahl nur, soweit dadurch nicht der Schutz zwingender Bestimmungen des Staates ihres gewöhnlichen Aufenthalts entzogen wird. Sollte eine Bestimmung unwirksam sein, bleiben die übrigen Bestimmungen im Rahmen der gesetzlichen Vorschriften unberührt.</p>
-  </section>
+  </details>
 
-  <section class="legal-page" id="datenschutz" lang="de" aria-labelledby="datenschutz-title">
-    <h2 id="datenschutz-title">Datenschutzerklärung</h2>
+  <details class="legal-accordion legal-page" id="datenschutz" lang="de">
+    <summary id="datenschutz-title">Datenschutzerklärung</summary>
     <p><strong>Stand: 26. Dezember 2026</strong></p>
     <h3>1. Verantwortlicher</h3>
     <p>Verantwortlich für die Verarbeitung personenbezogener Daten auf dieser Website ist:<br>Jan Luca Freiherr von Eckardstein – „zylais builds“<br>Dachstr. 2, 45355 Essen, Deutschland<br>E-Mail: <a href="mailto:lucazylais@gmail.com">lucazylais@gmail.com</a></p>
     <h3>2. Hosting und Server-Logfiles</h3>
-    <p>Beim Aufruf der Website verarbeitet der Hosting-Anbieter technisch erforderliche Verbindungsdaten (z. B. IP-Adresse, Datum und Uhrzeit des Abrufs, aufgerufene Seite, übertragene Datenmenge und Browserinformationen), um die Website auszuliefern, die Sicherheit zu gewährleisten und Fehler zu analysieren. Die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO. <strong>Vor Veröffentlichung ergänzen:</strong> Hosting-Anbieter, Anschrift und ggf. dessen Datenschutzinformationen: [HOSTING-ANBIETER UND DATENSCHUTZ-LINK EINTRAGEN].</p>
+    <p>Beim Aufruf der Website werden technisch erforderliche Verbindungsdaten (z. B. IP-Adresse, Datum und Uhrzeit des Abrufs, aufgerufene Seite, übertragene Datenmenge und Browserinformationen) verarbeitet, um die Website auszuliefern, die Sicherheit zu gewährleisten und Fehler zu analysieren. Die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO.</p>
     <h3>3. Kontaktformular (Web3Forms)</h3>
     <p>Wenn du das Kontaktformular nutzt, verarbeite ich die von dir eingegebenen Angaben: Name, E-Mail-Adresse, optionaler Discord-Name und Nachricht. Die Angaben werden über den Dienst Web3Forms (Web3Forms, Inc. bzw. der laut Anbieter geltende Vertragspartner) zur Übermittlung der Nachricht verarbeitet. Ich nutze die Daten, um deine Anfrage zu erhalten, zu beantworten und gegebenenfalls einen angefragten Auftrag vorzubereiten oder durchzuführen.</p>
     <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit die Anfrage auf einen Vertrag oder vorvertragliche Maßnahmen gerichtet ist; andernfalls Art. 6 Abs. 1 lit. f DSGVO (Bearbeitung und Beantwortung von Anfragen). Bitte sende über das Formular keine besonderen Kategorien personenbezogener Daten.</p>
-    <p>Web3Forms ist ein externer Dienstleister. Dabei kann eine Verarbeitung auf Servern außerhalb der EU/des EWR nicht ausgeschlossen werden. Bitte prüfe vor Veröffentlichung die aktuellen Angaben von Web3Forms zu Anbieter, Auftragsverarbeitung, Speicherfristen und Drittlandübermittlungen und verlinke deren Datenschutzhinweise: <a href="https://web3forms.com/privacy" target="_blank" rel="noopener">Web3Forms – Privacy Policy</a>. Die konkrete Übermittlung richtet sich ergänzend nach den dort geltenden Bedingungen.</p>
+    <p>Die Übermittlung der Formularnachrichten erfolgt über den externen Dienst Web3Forms. Weitere Informationen zur Datenverarbeitung durch Web3Forms findest du in den <a href="https://web3forms.com/privacy" target="_blank" rel="noopener">Datenschutzhinweisen von Web3Forms</a>.</p>
     <h3>4. Speicherdauer</h3>
     <p>Kontaktanfragen werden nur so lange gespeichert, wie dies zur Bearbeitung der Anfrage, zur Durchführung eines Auftrags und zur Erfüllung gesetzlicher Aufbewahrungspflichten erforderlich ist. Danach werden sie gelöscht, sofern keine weitere gesetzliche Grundlage für die Speicherung besteht.</p>
     <h3>5. Cookies und lokale Speicherung</h3>
@@ -428,7 +437,7 @@
     <p>Die Bereitstellung von Angaben im Kontaktformular ist freiwillig. Ohne die als erforderlich gekennzeichneten Angaben kann ich deine Anfrage möglicherweise nicht bearbeiten oder beantworten.</p>
     <h3>9. Änderungen</h3>
     <p>Ich passe diese Datenschutzerklärung an, wenn sich die Website, die eingesetzten Dienste oder die rechtlichen Anforderungen ändern.</p>
-  </section>
+  </details>
 
   <footer><p style="margin-bottom:0">My links:</p><p style="margin-top:4px"><a href="https://discord.com/users/373836478276698112" target="_blank" rel="noopener">Discord</a> · <a href="https://ko-fi.com/zylais" target="_blank" rel="noopener">Ko-fi</a> · <a href="https://www.instagram.com/zylais/" target="_blank" rel="noopener">Instagram</a></p><nav class="legal-links" aria-label="Rechtliche Informationen"><a class="button" href="#impressum">Impressum</a><a class="button" href="#agb">AGB</a><a class="button" href="#datenschutz">Datenschutz</a></nav>© 2026 zylais. Not an official Minecraft website. Not affiliated with Mojang or Microsoft.</footer>
 </main>
