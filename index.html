@@ -150,6 +150,18 @@
   }
   @keyframes schweben { from { translate:0 -6px; } to { translate:0 6px; } }
   @media (prefers-reduced-motion: reduce) { .deko i { animation:none; } }
+
+  /* Rechtliche Informationen */
+  .legal-page { margin-top:56px; padding:28px; border-top:1px solid var(--line); scroll-margin-top:90px; }
+  .legal-page h2 { margin-bottom:18px; }
+  .legal-page h3 { margin:24px 0 8px; font-size:1.05rem; color:var(--text); }
+  .legal-page p, .legal-page li { max-width:75ch; color:var(--muted); }
+  .legal-page ul { padding-left:22px; }
+  .legal-page a { color:var(--accent); overflow-wrap:anywhere; }
+  .legal-links { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0; }
+  .legal-note { padding:12px 14px; border:1px solid var(--line); border-radius:10px; background:var(--card); font-size:.85rem; }
+  @media(max-width:600px){ .legal-page { padding:22px 18px; } }
+
 </style>
 <script>
   // Gespeichertes Design sofort setzen, damit nichts aufblitzt
@@ -345,7 +357,78 @@
       <li>Building</li><li>Terraforming</li><li>Map making</li><li>Organics / statues</li><li>Interiors</li><li>Renders / thumbnails</li>
     </ul>
   </section>
-  <footer><p style="margin-bottom:0">My links:</p><p style="margin-top:4px"><a href="https://discord.com/users/373836478276698112" target="_blank" rel="noopener">Discord</a> · <a href="https://ko-fi.com/zylais" target="_blank" rel="noopener">Ko-fi</a> · <a href="https://www.instagram.com/zylais/" target="_blank" rel="noopener">Instagram</a></p>© 2026 zylais. Not an official Minecraft website. Not affiliated with Mojang or Microsoft.</footer>
+  <section class="legal-page" id="impressum" lang="de" aria-labelledby="impressum-title">
+    <h2 id="impressum-title">Impressum</h2>
+    <h3>Angaben gemäß § 5 DDG</h3>
+    <p><strong>Jan Luca Freiherr von Eckardstein</strong><br>geschäftlich auftretend unter „zylais builds“<br>Dachstr. 2<br>45355 Essen<br>Deutschland</p>
+    <h3>Kontakt</h3>
+    <p>E-Mail: <a href="mailto:lucazylais@gmail.com">lucazylais@gmail.com</a></p>
+    <h3>Berufsbezeichnung</h3>
+    <p>Freiberufliche Tätigkeit im Bereich Minecraft-Building, Gestaltung und Terraforming.</p>
+    <h3>Wirtschafts-Identifikationsnummer</h3>
+    <p>DE476930374 <span class="hinweis">(Angabe des Betreibers; bitte Schreibweise und Zuordnung vor Veröffentlichung anhand des Schreibens des Bundeszentralamts für Steuern prüfen.)</span></p>
+    <h3>Registereintrag</h3>
+    <p>Es wird kein Registereintrag angegeben.</p>
+    <h3>Verbraucherstreitbeilegung</h3>
+    <p>Ich bin nicht verpflichtet und nicht bereit, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+    <h3>Hinweis zu Minecraft</h3>
+    <p>Diese Website steht in keiner Verbindung zu Mojang Studios oder Microsoft. Minecraft ist eine Marke von Microsoft.</p>
+  </section>
+
+  <section class="legal-page" id="agb" lang="de" aria-labelledby="agb-title">
+    <h2 id="agb-title">Allgemeine Geschäftsbedingungen (AGB)</h2>
+    <p><strong>Stand: 26. Dezember 2026</strong></p>
+    <h3>1. Geltungsbereich und Anbieter</h3>
+    <p>Diese AGB gelten für individuell vereinbarte Leistungen von Jan Luca Freiherr von Eckardstein, auftretend unter „zylais builds“ (nachfolgend „Anbieter“), insbesondere Minecraft-Builds, Spawns, Hubs, Maps, Terraforming, Organics und Innenräume. Abweichende Bedingungen gelten nur, wenn sie ausdrücklich vereinbart wurden.</p>
+    <h3>2. Anfrage und Vertragsschluss</h3>
+    <p>Anfragen über das Kontaktformular oder andere Kommunikationswege sind zunächst unverbindlich. Ein Vertrag kommt zustande, wenn der Anbieter den Auftrag, den vereinbarten Leistungsumfang, den Preis und gegebenenfalls den Zeitrahmen in Textform bestätigt und der Kunde dieses Angebot annimmt.</p>
+    <h3>3. Leistungsumfang und Mitwirkung</h3>
+    <p>Maßgeblich ist die individuell vereinbarte Beschreibung des Builds. Änderungswünsche, die über die vereinbarte Beschreibung hinausgehen, sind Zusatzleistungen und können gesondert berechnet werden. Der Kunde stellt rechtzeitig alle erforderlichen Informationen, Referenzen, Zugänge und Serverrechte bereit und sichert zu, zu deren Nutzung berechtigt zu sein.</p>
+    <h3>4. Preis und Zahlung</h3>
+    <p>Es gilt der vor Beginn der Arbeit vereinbarte Preis. Zahlungsweise, Fälligkeit, mögliche Anzahlungen und Teilzahlungen werden individuell vereinbart. Soweit nichts anderes vereinbart ist, ist der Restbetrag spätestens mit Fertigstellung und vor Übergabe bzw. Freischaltung des fertigen Builds zu zahlen. Nutzungs- oder Übergaberechte entstehen erst nach vollständiger Zahlung, soweit nicht zwingendes Recht entgegensteht.</p>
+    <h3>5. Lieferung und Abnahme</h3>
+    <p>Die Lieferung erfolgt je nach Vereinbarung entweder durch Bereitstellung einer Weltdatei, Schematic oder eines vergleichbaren digitalen Projektformats oder durch Umsetzung direkt auf dem Server bzw. in einer Welt des Kunden. Bei direkter Serverarbeit ermöglicht der Kunde den vereinbarten Zugang. Nach Fertigstellung wird der Kunde zur Prüfung und Abnahme aufgefordert. Die Abnahme kann in Textform, beispielsweise per E-Mail oder Discord-Nachricht, bestätigt werden. Gesetzliche Regeln zur Abnahme und deren Wirkungen bleiben unberührt.</p>
+    <h3>6. Abgeschlossene Aufträge, Änderungswünsche und Reklamationen</h3>
+    <p>Mit bestätigter Abnahme und vollständigem Zahlungseingang gilt der Auftrag im vertraglich vereinbarten Umfang als abgeschlossen. Allein eine nachträgliche Meinungsänderung, ein geänderter Geschmack oder der Wunsch nach zusätzlichen bzw. anders ausgeführten Arbeiten begründet keinen Anspruch auf kostenlose Änderungen oder Rückzahlung, sofern die Leistung vertragsgemäß erbracht wurde. Änderungs- und Erweiterungswünsche nach Abnahme können als neuer Auftrag gegen gesonderte Vergütung vereinbart werden.</p>
+    <p>Diese Regelung schließt gesetzliche Rechte bei tatsächlichen Mängeln, insbesondere Nacherfüllungs- und sonstige zwingende Gewährleistungsrechte, nicht aus. Der Kunde sollte erkennbare Probleme möglichst konkret und zeitnah beschreiben, damit sie geprüft werden können.</p>
+    <h3>7. Widerrufsrecht für Verbraucher</h3>
+    <p>Ist der Kunde Verbraucher und wird der Vertrag im Fernabsatz geschlossen, kann grundsätzlich ein gesetzliches Widerrufsrecht bestehen. Die Widerrufsfrist beträgt regelmäßig 14 Tage. Ob und wann das Widerrufsrecht bei einem konkreten Minecraft-Auftrag erlischt, hängt von der rechtlichen Einordnung und den gesetzlich vorgeschriebenen Erklärungen und Zustimmungen ab.</p>
+    <p>Bei Dienstleistungen kann das Widerrufsrecht unter den gesetzlichen Voraussetzungen bei vollständiger Erbringung erlöschen, wenn der Verbraucher zuvor ausdrücklich dem Beginn vor Ablauf der Widerrufsfrist zugestimmt und seine Kenntnis vom möglichen Erlöschen bestätigt hat. Bei digitalen Inhalten, die nicht auf einem körperlichen Datenträger geliefert werden, gelten eigene gesetzliche Voraussetzungen, insbesondere eine ausdrückliche Zustimmung zum vorzeitigen Beginn, eine Bestätigung der Kenntnis vom Verlust des Widerrufsrechts und eine Vertragsbestätigung. Diese AGB allein ersetzen die erforderlichen individuellen Erklärungen nicht.</p>
+    <p>Ein gesetzliches Widerrufsrecht wird durch die bloße Abnahme oder Zahlung nicht automatisch ausgeschlossen. Gesetzliche Ausnahmen, etwa für eindeutig kundenspezifisch angefertigte Waren, gelten nur, wenn ihre Voraussetzungen im Einzelfall erfüllt sind.</p>
+    <h3>8. Nutzungsrechte</h3>
+    <p>Nach vollständiger Zahlung erhält der Kunde ein einfaches, nicht ausschließliches Recht, den individuell erstellten Build für den vereinbarten Zweck zu nutzen. Eine Weiterveräußerung, Weitergabe oder Veröffentlichung als eigene Urheberschaft ist nur zulässig, soweit dies vereinbart wurde oder gesetzlich erlaubt ist. Rechte an vom Kunden bereitgestellten Inhalten verbleiben beim Kunden bzw. den jeweiligen Rechteinhabern.</p>
+    <h3>9. Haftung</h3>
+    <p>Der Anbieter haftet unbeschränkt bei Vorsatz und grober Fahrlässigkeit sowie bei Schäden aus der Verletzung des Lebens, des Körpers oder der Gesundheit. Bei leicht fahrlässiger Verletzung wesentlicher Vertragspflichten ist die Haftung auf den vertragstypischen, vorhersehbaren Schaden begrenzt. Zwingende gesetzliche Haftung bleibt unberührt.</p>
+    <h3>10. Schlussbestimmungen</h3>
+    <p>Es gilt deutsches Recht. Gegenüber Verbrauchern gilt diese Rechtswahl nur, soweit dadurch nicht der Schutz zwingender Bestimmungen des Staates ihres gewöhnlichen Aufenthalts entzogen wird. Sollte eine Bestimmung unwirksam sein, bleiben die übrigen Bestimmungen im Rahmen der gesetzlichen Vorschriften unberührt.</p>
+  </section>
+
+  <section class="legal-page" id="datenschutz" lang="de" aria-labelledby="datenschutz-title">
+    <h2 id="datenschutz-title">Datenschutzerklärung</h2>
+    <p><strong>Stand: 26. Dezember 2026</strong></p>
+    <h3>1. Verantwortlicher</h3>
+    <p>Verantwortlich für die Verarbeitung personenbezogener Daten auf dieser Website ist:<br>Jan Luca Freiherr von Eckardstein – „zylais builds“<br>Dachstr. 2, 45355 Essen, Deutschland<br>E-Mail: <a href="mailto:lucazylais@gmail.com">lucazylais@gmail.com</a></p>
+    <h3>2. Hosting und Server-Logfiles</h3>
+    <p>Beim Aufruf der Website verarbeitet der Hosting-Anbieter technisch erforderliche Verbindungsdaten (z. B. IP-Adresse, Datum und Uhrzeit des Abrufs, aufgerufene Seite, übertragene Datenmenge und Browserinformationen), um die Website auszuliefern, die Sicherheit zu gewährleisten und Fehler zu analysieren. Die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO. <strong>Vor Veröffentlichung ergänzen:</strong> Hosting-Anbieter, Anschrift und ggf. dessen Datenschutzinformationen: [HOSTING-ANBIETER UND DATENSCHUTZ-LINK EINTRAGEN].</p>
+    <h3>3. Kontaktformular (Web3Forms)</h3>
+    <p>Wenn du das Kontaktformular nutzt, verarbeite ich die von dir eingegebenen Angaben: Name, E-Mail-Adresse, optionaler Discord-Name und Nachricht. Die Angaben werden über den Dienst Web3Forms (Web3Forms, Inc. bzw. der laut Anbieter geltende Vertragspartner) zur Übermittlung der Nachricht verarbeitet. Ich nutze die Daten, um deine Anfrage zu erhalten, zu beantworten und gegebenenfalls einen angefragten Auftrag vorzubereiten oder durchzuführen.</p>
+    <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit die Anfrage auf einen Vertrag oder vorvertragliche Maßnahmen gerichtet ist; andernfalls Art. 6 Abs. 1 lit. f DSGVO (Bearbeitung und Beantwortung von Anfragen). Bitte sende über das Formular keine besonderen Kategorien personenbezogener Daten.</p>
+    <p>Web3Forms ist ein externer Dienstleister. Dabei kann eine Verarbeitung auf Servern außerhalb der EU/des EWR nicht ausgeschlossen werden. Bitte prüfe vor Veröffentlichung die aktuellen Angaben von Web3Forms zu Anbieter, Auftragsverarbeitung, Speicherfristen und Drittlandübermittlungen und verlinke deren Datenschutzhinweise: <a href="https://web3forms.com/privacy" target="_blank" rel="noopener">Web3Forms – Privacy Policy</a>. Die konkrete Übermittlung richtet sich ergänzend nach den dort geltenden Bedingungen.</p>
+    <h3>4. Speicherdauer</h3>
+    <p>Kontaktanfragen werden nur so lange gespeichert, wie dies zur Bearbeitung der Anfrage, zur Durchführung eines Auftrags und zur Erfüllung gesetzlicher Aufbewahrungspflichten erforderlich ist. Danach werden sie gelöscht, sofern keine weitere gesetzliche Grundlage für die Speicherung besteht.</p>
+    <h3>5. Cookies und lokale Speicherung</h3>
+    <p>Diese Website verwendet nach dem derzeitigen Aufbau localStorage im Browser, um die gewählte Darstellung (heller/dunkler Modus) und die Spracheinstellung zu speichern. Diese Einträge verbleiben lokal im Browser und werden nicht als Analyse- oder Werbeprofile verwendet. Du kannst sie über die Einstellungen deines Browsers löschen.</p>
+    <h3>6. Externe Links</h3>
+    <p>Diese Website enthält Links zu externen Angeboten, insbesondere Discord, Ko-fi und Instagram. Beim Anklicken verlässt du diese Website. Für die Datenverarbeitung auf den Seiten der jeweiligen Anbieter sind deren Datenschutzhinweise und Einstellungen maßgeblich.</p>
+    <h3>7. Deine Rechte</h3>
+    <p>Du hast im Rahmen der gesetzlichen Voraussetzungen das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen. Erteilte Einwilligungen kannst du mit Wirkung für die Zukunft widerrufen. Außerdem hast du das Recht, dich bei einer Datenschutz-Aufsichtsbehörde zu beschweren.</p>
+    <h3>8. Pflicht zur Bereitstellung</h3>
+    <p>Die Bereitstellung von Angaben im Kontaktformular ist freiwillig. Ohne die als erforderlich gekennzeichneten Angaben kann ich deine Anfrage möglicherweise nicht bearbeiten oder beantworten.</p>
+    <h3>9. Änderungen</h3>
+    <p>Ich passe diese Datenschutzerklärung an, wenn sich die Website, die eingesetzten Dienste oder die rechtlichen Anforderungen ändern.</p>
+  </section>
+
+  <footer><p style="margin-bottom:0">My links:</p><p style="margin-top:4px"><a href="https://discord.com/users/373836478276698112" target="_blank" rel="noopener">Discord</a> · <a href="https://ko-fi.com/zylais" target="_blank" rel="noopener">Ko-fi</a> · <a href="https://www.instagram.com/zylais/" target="_blank" rel="noopener">Instagram</a></p><nav class="legal-links" aria-label="Rechtliche Informationen"><a class="button" href="#impressum">Impressum</a><a class="button" href="#agb">AGB</a><a class="button" href="#datenschutz">Datenschutz</a></nav>© 2026 zylais. Not an official Minecraft website. Not affiliated with Mojang or Microsoft.</footer>
 </main>
 <script>
   // Seite beim Scrollen von dunkel nach hell einblenden
